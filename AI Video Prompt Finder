@@ -1,0 +1,467 @@
+<!-- Chosen Palette: Radiant Cyber-Aura (Indigo-600, Cyan-500, and Violet-500 mesh gradients) -->
+<!-- Application Structure Plan: 
+    1. Hero Uplink: Tampilan visual berdampak tinggi dengan latar belakang aurora bergerak untuk menangkap atensi instan.
+    2. Engine Matrix Hub: Chart.js interaktif untuk menunjukkan kompatibilitas sistem pada 7 platform AI secara transparan.
+    3. Detailed Capabilities Grid: Menampilkan daftar lengkap 7 AI Engines dan 7 Global Languages.
+    4. Advanced Decoder Lab: Simulasi terminal real-time yang mengedukasi konsumen tentang "cara kerja" teknologi ini.
+    5. Final Uplink CTA: Bagian konversi akhir dengan penekanan pada urgensi dan kualitas.
+    Mengapa: Penambahan daftar lengkap AI dan bahasa meningkatkan kredibilitas dan memberikan informasi komprehensif bagi calon pembeli.
+-->
+<!-- Visualization & Content Choices: 
+    - AI Engine Support -> Compare -> Polar Area Chart -> Memvisualisasikan dominasi teknologi di pasar AI -> Chart.js/Canvas.
+    - System Methodology -> Inform -> Animated Simulation -> Mengurangi hambatan teknis dengan penjelasan visual -> Vanilla JS.
+    - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. Visuals are CSS, Canvas, or Webfonts.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            light: '#f8fafc',
+                            surface: '#ffffff',
+                            cyan: '#06b6d4',
+                            indigo: '#6366f1',
+                            violet: '#8b5cf6',
+                            slate: '#1e293b'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Syne:wght@400;700;800&display=swap');
+        
+        /* BLOGGER AGGRESSIVE ISOLATION SYSTEM */
+        #son-of-mangly-root {
+            position: relative !important;
+            z-index: 999999 !important;
+            min-height: 100vh;
+            display: block !important;
+            background-color: #fdfdff;
+            overflow-x: hidden;
+        }
+
+        /* Force hide Blogger standard overlapping elements */
+        header, footer, .sidebar, .profile-team, .attribution, .navbar, 
+        #header-wrapper, #footer-wrapper, .column-right-outer, .column-left-outer,
+        .profile-img, .profile-datablock, .profile-link, .widget {
+            display: none !important;
+            visibility: hidden !important;
+            z-index: -1 !important;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .syne-font { font-family: 'Syne', sans-serif; font-weight: 800; }
+
+        /* Modern Gradient Blobs */
+        .blob-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+        .blob {
+            position: absolute;
+            width: 500px; height: 500px;
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.04);
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 40px 80px -20px rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 380px;
+            margin: auto;
+        }
+
+        .hero-title {
+            background: linear-gradient(135deg, #1e293b 0%, #4f46e5 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.05em;
+        }
+
+        .accent-gradient {
+            background: linear-gradient(90deg, #6366f1, #06b6d4);
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="overflow-x-hidden antialiased">
+
+    <div id="son-of-mangly-root">
+        
+        <!-- Animated Blob Background -->
+        <div class="blob-bg">
+            <div class="blob bg-cyber-indigo top-[-10%] left-[-5%] animate-blob"></div>
+            <div class="blob bg-cyber-cyan bottom-[-10%] right-[-5%] animate-blob animation-delay-2000"></div>
+            <div class="blob bg-cyber-violet top-[20%] right-[10%] animate-blob animation-delay-4000"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-24">
+            
+            <!-- Hero Section -->
+            <header class="text-center mb-32">
+                <div class="inline-flex items-center gap-2 mb-10 px-5 py-2 rounded-full bg-white border border-slate-200 text-indigo-600 text-[10px] font-extrabold uppercase tracking-[0.4em] shadow-sm animate-float">
+                    <i class="fa-solid fa-bolt-lightning"></i> Son of Mangly Intelligence v2.5
+                </div>
+                <h1 class="hero-title text-5xl md:text-8xl font-black mb-8 leading-[0.95] uppercase italic">
+                    REVERSE ENGINEER <br>
+                    THE VISUAL MATRIX
+                </h1>
+                <p class="text-lg md:text-2xl text-slate-500 max-w-3xl mx-auto leading-relaxed font-light px-4">
+                    Stop guessing. Start building. Dissect any video reference and generate high-fidelity AI prompts for the world's most powerful engines.
+                </p>
+                <div class="mt-14 flex flex-wrap justify-center gap-6">
+                    <button class="px-10 py-5 bg-slate-900 text-white rounded-2xl font-bold uppercase text-xs tracking-widest hover:bg-indigo-600 transition-all hover:scale-105 shadow-2xl shadow-indigo-200">
+                        Access Neural Uplink
+                    </button>
+                    <button class="px-10 py-5 bg-white text-slate-900 border border-slate-200 rounded-2xl font-bold uppercase text-xs tracking-widest hover:bg-slate-50 transition-all">
+                        View Matrix Specs
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats Matrix Hub -->
+            <section id="hub" class="mb-40">
+                <div class="glass-card rounded-[4rem] p-12 md:p-24 flex flex-col lg:flex-row items-center gap-20">
+                    <div class="lg:w-1/2 space-y-10">
+                        <h2 class="text-5xl font-black text-slate-900 uppercase tracking-tighter leading-none">
+                            UNIVERSAL <br> <span class="text-indigo-600 italic">SMART SYNC.</span>
+                        </h2>
+                        <p class="text-slate-500 text-lg leading-relaxed font-medium opacity-80">
+                            Our system is natively synchronized with 7 global AI video protocols. We decode frame physics, lighting vectors, and camera dynamics in real-time.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 group">
+                                <div class="w-2 h-10 bg-indigo-500 rounded-full group-hover:h-12 transition-all"></div>
+                                <div>
+                                    <span class="block text-xs font-black text-slate-900 uppercase tracking-widest">Cross-Platform Intelligence</span>
+                                    <span class="text-[10px] text-slate-400 font-bold uppercase italic">Supporting Sora 2, Veo 3, Kling AI & more.</span>
+                                </div>
+                            </div>
+                            <div class="p-6 bg-slate-50/50 rounded-3xl border border-slate-100">
+                                <span class="block text-[10px] font-black text-indigo-500 uppercase tracking-widest mb-4">Optimized Engines:</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-[9px] font-bold text-slate-600 uppercase">Sora 2</span>
+                                    <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-[9px] font-bold text-slate-600 uppercase">Veo 3</span>
+                                    <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-[9px] font-bold text-slate-600 uppercase">Kling AI</span>
+                                    <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-[9px] font-bold text-slate-600 uppercase">Grok</span>
+                                    <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-[9px] font-bold text-slate-600 uppercase">Runway Gen-3</span>
+                                    <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-[9px] font-bold text-slate-600 uppercase">Pika Labs</span>
+                                    <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-[9px] font-bold text-slate-600 uppercase">Luma</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 w-full relative">
+                        <div class="chart-container">
+                            <canvas id="engineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Complete Specs Matrix -->
+            <section class="mb-40">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- AI Engines Column -->
+                    <div class="glass-card p-12 rounded-[3.5rem] border-b-8 border-cyan-400">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 bg-cyan-600 rounded-xl flex items-center justify-center text-white text-xl">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-slate-900 uppercase">7 AI Engines</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-8">One click to generate precise prompts for every industry leader:</p>
+                        <ul class="grid grid-cols-1 gap-3">
+                            <li class="flex items-center gap-3 p-3 bg-white/50 rounded-2xl border border-slate-100 hover:bg-white transition-colors">
+                                <span class="w-6 h-6 bg-cyan-100 rounded-full flex items-center justify-center text-[10px] font-black text-cyan-600">01</span>
+                                <span class="text-xs font-bold text-slate-700 uppercase">OpenAI Sora 2</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 bg-white/50 rounded-2xl border border-slate-100 hover:bg-white transition-colors">
+                                <span class="w-6 h-6 bg-cyan-100 rounded-full flex items-center justify-center text-[10px] font-black text-cyan-600">02</span>
+                                <span class="text-xs font-bold text-slate-700 uppercase">Google Veo 3</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 bg-white/50 rounded-2xl border border-slate-100 hover:bg-white transition-colors">
+                                <span class="w-6 h-6 bg-cyan-100 rounded-full flex items-center justify-center text-[10px] font-black text-cyan-600">03</span>
+                                <span class="text-xs font-bold text-slate-700 uppercase">Kling AI</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 bg-white/50 rounded-2xl border border-slate-100 hover:bg-white transition-colors">
+                                <span class="w-6 h-6 bg-cyan-100 rounded-full flex items-center justify-center text-[10px] font-black text-cyan-600">04</span>
+                                <span class="text-xs font-bold text-slate-700 uppercase">xAI Grok</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 bg-white/50 rounded-2xl border border-slate-100 hover:bg-white transition-colors">
+                                <span class="w-6 h-6 bg-cyan-100 rounded-full flex items-center justify-center text-[10px] font-black text-cyan-600">05</span>
+                                <span class="text-xs font-bold text-slate-700 uppercase">Runway Gen-3</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 bg-white/50 rounded-2xl border border-slate-100 hover:bg-white transition-colors">
+                                <span class="w-6 h-6 bg-cyan-100 rounded-full flex items-center justify-center text-[10px] font-black text-cyan-600">06</span>
+                                <span class="text-xs font-bold text-slate-700 uppercase">Pika Labs</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 bg-white/50 rounded-2xl border border-slate-100 hover:bg-white transition-colors">
+                                <span class="w-6 h-6 bg-cyan-100 rounded-full flex items-center justify-center text-[10px] font-black text-cyan-600">07</span>
+                                <span class="text-xs font-bold text-slate-700 uppercase">Luma Dream Machine</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Languages Column -->
+                    <div class="glass-card p-12 rounded-[3.5rem] border-b-8 border-indigo-600">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center text-white text-xl">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-slate-900 uppercase">7 Languages</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-8">Global accessibility with native prompt synthesis in:</p>
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="p-5 bg-white/50 rounded-3xl border border-slate-100 flex items-center justify-between group hover:bg-white transition-all">
+                                <span class="text-xs font-black text-slate-900 uppercase tracking-widest">English</span>
+                                <i class="fa-solid fa-circle-check text-indigo-500 opacity-0 group-hover:opacity-100"></i>
+                            </div>
+                            <div class="p-5 bg-white/50 rounded-3xl border border-slate-100 flex items-center justify-between group hover:bg-white transition-all">
+                                <span class="text-xs font-black text-slate-900 uppercase tracking-widest">Indonesian</span>
+                                <i class="fa-solid fa-circle-check text-indigo-500 opacity-0 group-hover:opacity-100"></i>
+                            </div>
+                            <div class="p-5 bg-white/50 rounded-3xl border border-slate-100 flex items-center justify-between group hover:bg-white transition-all">
+                                <span class="text-xs font-black text-slate-900 uppercase tracking-widest">French</span>
+                                <i class="fa-solid fa-circle-check text-indigo-500 opacity-0 group-hover:opacity-100"></i>
+                            </div>
+                            <div class="p-5 bg-white/50 rounded-3xl border border-slate-100 flex items-center justify-between group hover:bg-white transition-all">
+                                <span class="text-xs font-black text-slate-900 uppercase tracking-widest">Chinese (CHN)</span>
+                                <i class="fa-solid fa-circle-check text-indigo-500 opacity-0 group-hover:opacity-100"></i>
+                            </div>
+                            <div class="p-5 bg-white/50 rounded-3xl border border-slate-100 flex items-center justify-between group hover:bg-white transition-all">
+                                <span class="text-xs font-black text-slate-900 uppercase tracking-widest">Hindi</span>
+                                <i class="fa-solid fa-circle-check text-indigo-500 opacity-0 group-hover:opacity-100"></i>
+                            </div>
+                            <div class="p-5 bg-white/50 rounded-3xl border border-slate-100 flex items-center justify-between group hover:bg-white transition-all">
+                                <span class="text-xs font-black text-slate-900 uppercase tracking-widest">Spanish</span>
+                                <i class="fa-solid fa-circle-check text-indigo-500 opacity-0 group-hover:opacity-100"></i>
+                            </div>
+                            <div class="p-5 bg-white/50 rounded-3xl border border-slate-100 flex items-center justify-between group hover:bg-white transition-all">
+                                <span class="text-xs font-black text-slate-900 uppercase tracking-widest">Arabic</span>
+                                <i class="fa-solid fa-circle-check text-indigo-500 opacity-0 group-hover:opacity-100"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Decoder Lab (Simulated) -->
+            <section class="mb-40">
+                <div class="text-center mb-16 space-y-4">
+                    <h2 class="text-[10px] font-black text-indigo-400 uppercase tracking-[1em]">SYSTEM_ENVIRONMENT</h2>
+                    <p class="text-4xl font-black text-slate-900 uppercase tracking-tighter italic">Experience the Intelligence</p>
+                </div>
+                <div class="glass-card rounded-[4rem] overflow-hidden border border-white shadow-3xl bg-white/40">
+                    <div class="bg-slate-900 px-10 py-6 flex items-center justify-between">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-rose-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 uppercase tracking-widest font-black underline decoration-indigo-500">Kernel_Build: Son_of_Mangly_v2.5</span>
+                    </div>
+                    <div class="p-10 md:p-24 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                        <div class="space-y-12">
+                            <div class="bg-white p-10 rounded-[3rem] border border-indigo-50 shadow-inner relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-indigo-50/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                <p id="sim-status" class="text-indigo-600 font-mono text-[10px] mb-8 animate-pulse font-black tracking-widest">> SYSTEM READY FOR SCAN...</p>
+                                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-10">
+                                    <div id="sim-progress" class="bg-gradient-to-r from-indigo-600 to-cyan-400 h-full w-0 transition-all duration-1000"></div>
+                                </div>
+                                <button onclick="startSim()" id="btn-sim" class="w-full py-5 bg-slate-900 text-white font-black rounded-2xl uppercase tracking-[0.4em] text-[9px] hover:bg-indigo-600 transition-all shadow-xl shadow-indigo-100 active:scale-95">Start Intelligent Analysis</button>
+                            </div>
+                            <!-- Updated larger text section -->
+                            <div class="flex items-center gap-6 p-10 bg-cyan-50 border border-cyan-100 rounded-[3rem] shadow-xl shadow-cyan-100/30">
+                                <div class="w-16 h-16 bg-cyan-600 rounded-2xl flex items-center justify-center text-white text-3xl shrink-0 shadow-lg">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-sm font-black text-cyan-700 uppercase tracking-[0.2em] mb-2">Dual Output Active</span>
+                                    <span class="text-xl font-extrabold text-cyan-900 leading-tight block">Descriptive Narrative + Structured JSON Schema</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 rounded-[3rem] p-12 font-mono text-xs text-cyan-300 shadow-2xl relative border-8 border-white/5">
+                            <div class="absolute top-0 right-0 p-8 opacity-5 text-7xl"><i class="fa-solid fa-code"></i></div>
+                            <span class="text-indigo-400 font-black tracking-widest text-[10px] uppercase">// DECODED_DATA_STREAM</span> <br><br>
+                            <span class="text-emerald-400 font-bold">"visual_profile":</span> "Arri_Alexa_Cinematic", <br>
+                            <span class="text-emerald-400 font-bold">"optics_logic":</span> "Depth_of_Field_1.8", <br>
+                            <span class="text-emerald-400 font-bold">"payload_status":</span> "100MB_Verified", <br>
+                            <span class="text-emerald-400 font-bold">"uplink":</span> "Established"
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="max-w-5xl mx-auto text-center py-32 glass-card rounded-[5rem] border-white relative overflow-hidden accent-gradient">
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, white 2px, transparent 2px); background-size: 30px 30px;"></div>
+                <h2 class="text-5xl md:text-7xl font-black text-white mb-8 tracking-tighter italic uppercase drop-shadow-lg">MASTER THE MACHINE</h2>
+                <p class="text-white max-w-2xl mx-auto mb-16 text-lg font-bold tracking-widest uppercase opacity-90 px-6 leading-relaxed">
+                    Stop guessing. Join the elite creators who architect their visual reality with Son of Mangly.
+                </p>
+                
+                <a href="#" class="inline-flex items-center gap-6 px-16 py-8 bg-white text-slate-950 font-black uppercase text-sm tracking-[0.6em] rounded-full hover:bg-slate-50 transition-all hover:scale-110 active:scale-95 shadow-3xl group">
+                    GET ACCESS NOW <i class="fa-solid fa-chevron-right group-hover:translate-x-3 transition-transform text-indigo-600"></i>
+                </a>
+
+                <div class="mt-28 flex justify-center items-center gap-20 opacity-20 text-4xl text-white">
+                    <i class="fa-solid fa-brain animate-pulse"></i>
+                    <i class="fa-solid fa-robot animate-bounce"></i>
+                    <i class="fa-solid fa-microchip animate-pulse"></i>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="mt-40 text-center opacity-40 pb-20">
+                <div class="h-px w-48 bg-slate-300 mx-auto mb-12"></div>
+                <p class="text-[10px] font-black text-slate-500 uppercase tracking-[2em] mb-6">SON_OF_MANGLY_OS</p>
+                <p class="text-[11px] font-black text-slate-900 uppercase tracking-widest italic font-black">© 2025 ALL RIGHTS RESERVED. SECURE_PROTOCOL_v2.5</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        // Chart.js - Polar Area for platform optimization
+        // Confirmation: Only Canvas (Chart.js) used for rendering.
+        const ctx = document.getElementById('engineChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'polarArea',
+            data: {
+                labels: ['Sora 2', 'Veo 3', 'Kling AI', 'Grok', 'Runway', 'Pika', 'Luma'],
+                datasets: [{
+                    data: [100, 95, 92, 85, 90, 88, 86],
+                    backgroundColor: [
+                        'rgba(99, 102, 241, 0.7)',  // Indigo
+                        'rgba(6, 182, 212, 0.7)',   // Cyan
+                        'rgba(139, 92, 246, 0.7)',  // Violet
+                        'rgba(30, 41, 59, 0.1)',    // Slate
+                        'rgba(59, 130, 246, 0.7)',   // Blue
+                        'rgba(245, 158, 11, 0.7)',   // Amber
+                        'rgba(16, 185, 129, 0.7)'    // Emerald
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1e293b',
+                        titleColor: '#ffffff',
+                        titleFont: { size: 16, weight: 'bold', family: 'Syne' },
+                        bodyFont: { size: 14, family: 'Plus Jakarta Sans', weight: '600' },
+                        padding: 20,
+                        cornerRadius: 24,
+                        callbacks: {
+                            label: function(context) {
+                                return ` OPTIMIZATION: ${context.raw}%`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Simulation Logic
+        function startSim() {
+            const bar = document.getElementById('sim-progress');
+            const status = document.getElementById('sim-status');
+            const btn = document.getElementById('btn-sim');
+            
+            btn.disabled = true;
+            status.textContent = "> INITIALIZING SMART DECODER...";
+            bar.style.width = "40%";
+            
+            setTimeout(() => {
+                status.textContent = "> EXTRACTING CINEMATIC DNA...";
+                bar.style.width = "75%";
+            }, 1000);
+
+            setTimeout(() => {
+                status.textContent = "> ANALYSIS COMPLETE. UPLINK READY.";
+                bar.style.width = "100%";
+                bar.classList.remove('bg-gradient-to-r');
+                bar.classList.add('bg-emerald-500');
+            }, 2000);
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = "Restart Analysis Sequence";
+                btn.onclick = () => window.location.reload();
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
